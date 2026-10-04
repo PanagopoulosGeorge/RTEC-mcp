@@ -30,51 +30,70 @@ initiatedAt(changingSpeed(_108)=true, _124, _78, _130) :-
      _124=<_78,
      _78<_130.
 
-initiatedAt(highSpeedNearCoast(_108)=true, _178, _78, _184) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_178=<_78,_78<_184,
-     holdsAtProcessedSimpleFluent(_108,withinArea(_108,nearCoast)=true,_78),
-     thresholds(hcNearCoastMax,_148),
-     _114>_148.
+initiatedAt(highSpeedNearCoast(_108)=true, _184, _78, _190) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_184=<_78,_78<_190,
+     thresholds(hcNearCoastMax,_130),
+     \+inRange(_114,0,_130),
+     holdsAtProcessedSimpleFluent(_108,withinArea(_108,nearCoast)=true,_78).
 
-initiatedAt(drifting(_108)=true, _176, _78, _182) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_176=<_78,_78<_182,
-     thresholds(adriftAngThr,_130),
-     _144 is abs(_116-_118),
-     _144>_130.
+initiatedAt(movingSpeed(_108)=below, _184, _78, _190) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_184=<_78,_78<_190,
+     vesselType(_108,_130),
+     typeSpeed(_130,_136,_138,_140),
+     thresholds(movingMin,_146),
+     inRange(_114,_146,_136).
 
-initiatedAt(trawlSpeed(_108)=true, _202, _78, _208) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_202=<_78,_78<_208,
-     holdsAtProcessedSimpleFluent(_108,withinArea(_108,fishing)=true,_78),
-     thresholds(trawlspeedMin,_148),
-     thresholds(trawlspeedMax,_154),
-     _114>=_148,
-     _114=<_154.
+initiatedAt(movingSpeed(_108)=normal, _172, _78, _178) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_172=<_78,_78<_178,
+     vesselType(_108,_130),
+     typeSpeed(_130,_136,_138,_140),
+     inRange(_114,_136,_138).
+
+initiatedAt(movingSpeed(_108)=above, _172, _78, _178) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_172=<_78,_78<_178,
+     vesselType(_108,_130),
+     typeSpeed(_130,_136,_138,_140),
+     inRange(_114,_138,inf).
+
+initiatedAt(drifting(_108)=true, _208, _78, _214) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_208=<_78,_78<_214,
+     _118=\=511.0,
+     absoluteAngleDiff(_116,_118,_144),
+     thresholds(adriftAngThr,_150),
+     _144>_150,
+     holdsAtProcessedSDFluent(_108,underWay(_108)=true,_78).
+
+initiatedAt(tuggingSpeed(_108)=true, _168, _78, _174) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_168=<_78,_78<_174,
+     thresholds(tuggingMin,_130),
+     thresholds(tuggingMax,_136),
+     inRange(_114,_130,_136).
+
+initiatedAt(trawlSpeed(_108)=true, _192, _78, _198) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_192=<_78,_78<_198,
+     thresholds(trawlspeedMin,_130),
+     thresholds(trawlspeedMax,_136),
+     inRange(_114,_130,_136),
+     holdsAtProcessedSimpleFluent(_108,withinArea(_108,fishing)=true,_78).
 
 initiatedAt(trawlingMovement(_108)=true, _148, _78, _154) :-
      happensAtIE(change_in_heading(_108),_78),_148=<_78,_78<_154,
      holdsAtProcessedSimpleFluent(_108,withinArea(_108,fishing)=true,_78).
 
-initiatedAt(tuggingSpeed(_108)=true, _178, _78, _184) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_178=<_78,_78<_184,
-     thresholds(tuggingMin,_130),
-     thresholds(tuggingMax,_136),
-     _114>=_130,
-     _114=<_136.
-
-initiatedAt(sarSpeed(_108)=true, _154, _78, _160) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_154=<_78,_78<_160,
+initiatedAt(sarSpeed(_108)=true, _156, _78, _162) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_156=<_78,_78<_162,
      thresholds(sarMinSpeed,_130),
-     _114>_130.
-
-initiatedAt(sarMovement(_108)=true, _124, _78, _130) :-
-     happensAtIE(change_in_speed_start(_108),_78),
-     _124=<_78,
-     _78<_130.
+     inRange(_114,_130,inf).
 
 initiatedAt(sarMovement(_108)=true, _124, _78, _130) :-
      happensAtIE(change_in_heading(_108),_78),
      _124=<_78,
      _78<_130.
+
+initiatedAt(sarMovement(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(changingSpeed(_108)=true),_78),
+     _134=<_78,
+     _78<_140.
 
 terminatedAt(withinArea(_108,_110)=true, _140, _78, _146) :-
      happensAtIE(leavesArea(_108,_116),_78),_140=<_78,_78<_146,
@@ -105,128 +124,103 @@ terminatedAt(lowSpeed(_108)=true, _124, _78, _130) :-
      _124=<_78,
      _78<_130.
 
-terminatedAt(lowSpeed(_108)=true, _124, _78, _130) :-
-     happensAtIE(gap_start(_108),_78),
-     _124=<_78,
-     _78<_130.
+terminatedAt(lowSpeed(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(gap(_108)=_118),_78),
+     _134=<_78,
+     _78<_140.
 
 terminatedAt(changingSpeed(_108)=true, _124, _78, _130) :-
      happensAtIE(change_in_speed_end(_108),_78),
      _124=<_78,
      _78<_130.
 
-terminatedAt(changingSpeed(_108)=true, _124, _78, _130) :-
-     happensAtIE(gap_start(_108),_78),
-     _124=<_78,
-     _78<_130.
+terminatedAt(changingSpeed(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(gap(_108)=_118),_78),
+     _134=<_78,
+     _78<_140.
 
-terminatedAt(highSpeedNearCoast(_108)=true, _154, _78, _160) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_154=<_78,_78<_160,
+terminatedAt(highSpeedNearCoast(_108)=true, _156, _78, _162) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_156=<_78,_78<_162,
      thresholds(hcNearCoastMax,_130),
-     _114=<_130.
+     inRange(_114,0,_130).
 
-terminatedAt(highSpeedNearCoast(_108)=true, _150, _78, _156) :-
-     happensAtIE(leavesArea(_108,_114),_78),_150=<_78,_78<_156,
-     holdsAtProcessedSimpleFluent(_108,withinArea(_108,nearCoast)=true,_78).
+terminatedAt(highSpeedNearCoast(_108)=true, _136, _78, _142) :-
+     happensAtProcessedSimpleFluent(_108,end(withinArea(_108,nearCoast)=true),_78),
+     _136=<_78,
+     _78<_142.
 
-terminatedAt(movingSpeed(_108)=below, _160, _78, _166) :-
+terminatedAt(movingSpeed(_108)=_84, _160, _78, _166) :-
      happensAtIE(velocity(_108,_114,_116,_118),_78),_160=<_78,_78<_166,
      thresholds(movingMin,_130),
-     _114<_130.
+     \+inRange(_114,_130,inf).
 
-terminatedAt(movingSpeed(_108)=below, _130, _78, _136) :-
-     happensAtIE(gap_start(_108),_78),
-     _130=<_78,
-     _78<_136.
+terminatedAt(movingSpeed(_108)=_84, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(gap(_108)=_118),_78),
+     _134=<_78,
+     _78<_140.
 
-terminatedAt(drifting(_108)=true, _176, _78, _182) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_176=<_78,_78<_182,
-     thresholds(adriftAngThr,_130),
-     _144 is abs(_116-_118),
-     _144=<_130.
+terminatedAt(drifting(_108)=true, _168, _78, _174) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_168=<_78,_78<_174,
+     absoluteAngleDiff(_116,_118,_132),
+     thresholds(adriftAngThr,_138),
+     _132=<_138.
 
-terminatedAt(drifting(_108)=true, _124, _78, _130) :-
-     happensAtIE(stop_start(_108),_78),
-     _124=<_78,
-     _78<_130.
+terminatedAt(drifting(_108)=true, _136, _78, _142) :-
+     happensAtIE(velocity(_108,_114,_116,511.0),_78),
+     _136=<_78,
+     _78<_142.
 
-terminatedAt(trawlSpeed(_108)=true, _166, _78, _172) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_166=<_78,_78<_172,
-     thresholds(trawlspeedMin,_130),
-     thresholds(trawlspeedMax,_136),
-     _114<_130.
+terminatedAt(drifting(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSDFluent(_108,end(underWay(_108)=true),_78),
+     _134=<_78,
+     _78<_140.
 
-terminatedAt(trawlSpeed(_108)=true, _166, _78, _172) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_166=<_78,_78<_172,
-     thresholds(trawlspeedMin,_130),
-     thresholds(trawlspeedMax,_136),
-     _114>_136.
-
-terminatedAt(trawlSpeed(_108)=true, _124, _78, _130) :-
-     happensAtIE(gap_start(_108),_78),
-     _124=<_78,
-     _78<_130.
-
-terminatedAt(trawlingMovement(_108)=true, _150, _78, _156) :-
-     happensAtIE(leavesArea(_108,_114),_78),_150=<_78,_78<_156,
-     holdsAtProcessedSimpleFluent(_108,withinArea(_108,fishing)=true,_78).
-
-terminatedAt(tuggingSpeed(_108)=true, _166, _78, _172) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_166=<_78,_78<_172,
+terminatedAt(tuggingSpeed(_108)=true, _172, _78, _178) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_172=<_78,_78<_178,
      thresholds(tuggingMin,_130),
      thresholds(tuggingMax,_136),
-     _114<_130.
+     \+inRange(_114,_130,_136).
 
-terminatedAt(tuggingSpeed(_108)=true, _166, _78, _172) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_166=<_78,_78<_172,
-     thresholds(tuggingMin,_130),
-     thresholds(tuggingMax,_136),
-     _114>_136.
+terminatedAt(tuggingSpeed(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(gap(_108)=_118),_78),
+     _134=<_78,
+     _78<_140.
 
-terminatedAt(tuggingSpeed(_108)=true, _124, _78, _130) :-
-     happensAtIE(gap_start(_108),_78),
-     _124=<_78,
-     _78<_130.
+terminatedAt(trawlSpeed(_108)=true, _172, _78, _178) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_172=<_78,_78<_178,
+     thresholds(trawlspeedMin,_130),
+     thresholds(trawlspeedMax,_136),
+     \+inRange(_114,_130,_136).
 
-terminatedAt(sarSpeed(_108)=true, _154, _78, _160) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_78),_154=<_78,_78<_160,
+terminatedAt(trawlSpeed(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(gap(_108)=_118),_78),
+     _134=<_78,
+     _78<_140.
+
+terminatedAt(trawlSpeed(_108)=true, _136, _78, _142) :-
+     happensAtProcessedSimpleFluent(_108,end(withinArea(_108,fishing)=true),_78),
+     _136=<_78,
+     _78<_142.
+
+terminatedAt(trawlingMovement(_108)=true, _136, _78, _142) :-
+     happensAtProcessedSimpleFluent(_108,end(withinArea(_108,fishing)=true),_78),
+     _136=<_78,
+     _78<_142.
+
+terminatedAt(sarSpeed(_108)=true, _156, _78, _162) :-
+     happensAtIE(velocity(_108,_114,_116,_118),_78),_156=<_78,_78<_162,
      thresholds(sarMinSpeed,_130),
-     _114=<_130.
+     inRange(_114,0,_130).
 
-terminatedAt(sarSpeed(_108)=true, _124, _78, _130) :-
-     happensAtIE(gap_start(_108),_78),
-     _124=<_78,
-     _78<_130.
+terminatedAt(sarSpeed(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(gap(_108)=_118),_78),
+     _134=<_78,
+     _78<_140.
 
-terminatedAt(sarMovement(_108)=true, _124, _78, _130) :-
-     happensAtIE(gap_start(_108),_78),
-     _124=<_78,
-     _78<_130.
-
-holdsForSDFluent(movingSpeed(_108)=below,_78) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_124),
-     vesselType(_108,_130),
-     typeSpeed(_130,_136,_138,_140),
-     _114<_136,
-     \+happensAtIE(gap_start(_108),_124),
-     holdsForProcessedSimpleFluent(_108,movingSpeed(_108)=below,_78).
-
-holdsForSDFluent(movingSpeed(_108)=normal,_78) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_124),
-     vesselType(_108,_130),
-     typeSpeed(_130,_136,_138,_140),
-     _114>=_136,
-     _114=<_138,
-     \+happensAtIE(gap_start(_108),_124),
-     holdsForProcessedSimpleFluent(_108,movingSpeed(_108)=normal,_78).
-
-holdsForSDFluent(movingSpeed(_108)=above,_78) :-
-     happensAtIE(velocity(_108,_114,_116,_118),_124),
-     vesselType(_108,_130),
-     typeSpeed(_130,_136,_138,_140),
-     _114>_138,
-     \+happensAtIE(gap_start(_108),_124),
-     holdsForProcessedSimpleFluent(_108,movingSpeed(_108)=above,_78).
+terminatedAt(sarMovement(_108)=true, _134, _78, _140) :-
+     happensAtProcessedSimpleFluent(_108,start(gap(_108)=_118),_78),
+     _134=<_78,
+     _78<_140.
 
 holdsForSDFluent(underWay(_108)=true,_78) :-
      holdsForProcessedSimpleFluent(_108,movingSpeed(_108)=below,_124),
@@ -234,24 +228,25 @@ holdsForSDFluent(underWay(_108)=true,_78) :-
      holdsForProcessedSimpleFluent(_108,movingSpeed(_108)=above,_156),
      union_all([_124,_140,_156],_78).
 
-holdsForSDFluent(trawling(_108)=true,_78) :-
-     holdsForProcessedSimpleFluent(_108,withinArea(_108,fishing)=true,_126),
-     holdsForProcessedSimpleFluent(_108,trawlSpeed(_108)=true,_142),
-     holdsForProcessedSimpleFluent(_108,trawlingMovement(_108)=true,_158),
-     intersect_all([_126,_142,_158],_182),
-     thresholds(trawlingTime,_188),
-     intDurGreater(_182,_188,_78).
-
 holdsForSDFluent(anchoredOrMoored(_108)=true,_78) :-
      holdsForProcessedSimpleFluent(_108,stopped(_108)=farFromPorts,_124),
-     holdsForProcessedSimpleFluent(_108,stopped(_108)=nearPorts,_140),
-     holdsForProcessedSimpleFluent(_108,withinArea(_108,anchorage)=true,_158),
-     holdsForProcessedSimpleFluent(_108,withinArea(_108,nearPorts)=true,_176),
-     relative_complement_all(_124,[_176],_190),
-     intersect_all([_158,_190],_208),
-     holdsForProcessedSimpleFluent(_108,withinArea(_108,nearPorts)=true,_226),
-     intersect_all([_140,_226],_244),
-     union_all([_208,_244],_78).
+     holdsForProcessedSimpleFluent(_108,withinArea(_108,anchorage)=true,_142),
+     intersect_all([_124,_142],_160),
+     holdsForProcessedSimpleFluent(_108,stopped(_108)=nearPorts,_176),
+     union_all([_160,_176],_194),
+     thresholds(aOrMTime,_200),
+     intDurGreater(_194,_200,_78).
+
+holdsForSDFluent(tugging(_108,_110)=true,_78) :-
+     holdsForProcessedIE(_108,proximity(_108,_110)=true,_128),
+     oneIsTug(_108,_110),
+     \+oneIsPilot(_108,_110),
+     \+twoAreTugs(_108,_110),
+     holdsForProcessedSimpleFluent(_108,tuggingSpeed(_108)=true,_170),
+     holdsForProcessedSimpleFluent(_110,tuggingSpeed(_110)=true,_186),
+     intersect_all([_128,_170,_186],_210),
+     thresholds(tuggingTime,_216),
+     intDurGreater(_210,_216,_78).
 
 holdsForSDFluent(rendezVous(_108,_110)=true,_78) :-
      holdsForProcessedIE(_108,proximity(_108,_110)=true,_128),
@@ -273,41 +268,43 @@ holdsForSDFluent(rendezVous(_108,_110)=true,_78) :-
      thresholds(rendezvousTime,_388),
      intDurGreater(_382,_388,_78).
 
-holdsForSDFluent(tugging(_108,_110)=true,_78) :-
-     holdsForProcessedIE(_108,proximity(_108,_110)=true,_128),
-     oneIsTug(_108,_110),
-     holdsForProcessedSimpleFluent(_108,tuggingSpeed(_108)=true,_150),
-     holdsForProcessedSimpleFluent(_110,tuggingSpeed(_110)=true,_166),
-     intersect_all([_128,_150,_166],_190),
-     thresholds(tuggingTime,_196),
-     intDurGreater(_190,_196,_78).
+holdsForSDFluent(trawling(_108)=true,_78) :-
+     holdsForProcessedSimpleFluent(_108,trawlSpeed(_108)=true,_124),
+     holdsForProcessedSimpleFluent(_108,trawlingMovement(_108)=true,_140),
+     intersect_all([_124,_140],_158),
+     thresholds(trawlingTime,_164),
+     intDurGreater(_158,_164,_78).
+
+holdsForSDFluent(inSAR(_108)=true,_78) :-
+     holdsForProcessedSimpleFluent(_108,sarSpeed(_108)=true,_124),
+     holdsForProcessedSimpleFluent(_108,sarMovement(_108)=true,_140),
+     intersect_all([_124,_140],_158),
+     intDurGreater(_158,3600,_78).
+
+holdsForSDFluent(loitering(_108)=true,_78) :-
+     holdsForProcessedSimpleFluent(_108,lowSpeed(_108)=true,_124),
+     holdsForProcessedSimpleFluent(_108,stopped(_108)=farFromPorts,_140),
+     union_all([_124,_140],_158),
+     holdsForProcessedSimpleFluent(_108,withinArea(_108,nearCoast)=true,_176),
+     holdsForProcessedSDFluent(_108,anchoredOrMoored(_108)=true,_192),
+     relative_complement_all(_158,[_176,_192],_212),
+     thresholds(loiteringTime,_218),
+     intDurGreater(_212,_218,_78).
 
 holdsForSDFluent(pilotOps(_108,_110)=true,_78) :-
      holdsForProcessedIE(_108,proximity(_108,_110)=true,_128),
      oneIsPilot(_108,_110),
      holdsForProcessedSimpleFluent(_108,lowSpeed(_108)=true,_150),
      holdsForProcessedSimpleFluent(_110,lowSpeed(_110)=true,_166),
-     intersect_all([_128,_150,_166],_190),
-     holdsForProcessedSimpleFluent(_108,withinArea(_108,nearCoast)=true,_208),
-     holdsForProcessedSimpleFluent(_110,withinArea(_110,nearCoast)=true,_226),
-     relative_complement_all(_190,[_208,_226],_246),
-     _246\=[],
-     _78=_246.
-
-holdsForSDFluent(inSAR(_108)=true,_78) :-
-     holdsForProcessedSimpleFluent(_108,sarSpeed(_108)=true,_124),
-     holdsForProcessedSimpleFluent(_108,sarMovement(_108)=true,_140),
-     intersect_all([_124,_140],_78).
-
-holdsForSDFluent(loitering(_108)=true,_78) :-
-     holdsForProcessedSimpleFluent(_108,lowSpeed(_108)=true,_124),
-     holdsForProcessedSimpleFluent(_108,stopped(_108)=farFromPorts,_140),
-     holdsForProcessedSDFluent(_108,anchoredOrMoored(_108)=true,_156),
-     holdsForProcessedSimpleFluent(_108,withinArea(_108,nearCoast)=true,_174),
-     intersect_all([_124,_140],_192),
-     relative_complement_all(_192,[_156,_174],_212),
-     thresholds(loiteringTime,_218),
-     intDurGreater(_212,_218,_78).
+     holdsForProcessedSimpleFluent(_108,stopped(_108)=farFromPorts,_182),
+     holdsForProcessedSimpleFluent(_110,stopped(_110)=farFromPorts,_198),
+     union_all([_150,_182],_216),
+     union_all([_166,_198],_234),
+     intersect_all([_216,_234,_128],_258),
+     _258\=[],
+     holdsForProcessedSimpleFluent(_108,withinArea(_108,nearCoast)=true,_282),
+     holdsForProcessedSimpleFluent(_110,withinArea(_110,nearCoast)=true,_300),
+     relative_complement_all(_258,[_282,_300],_78).
 
 fi(trawlingMovement(_118)=true,trawlingMovement(_118)=false,_80):-
      thresholds(trawlingCrs,_80),
@@ -462,210 +459,223 @@ outputEntity(stopped(_278)=farFromPorts).
 outputEntity(lowSpeed(_278)=true).
 outputEntity(changingSpeed(_278)=true).
 outputEntity(highSpeedNearCoast(_278)=true).
+outputEntity(movingSpeed(_278)=below).
+outputEntity(movingSpeed(_278)=normal).
+outputEntity(movingSpeed(_278)=above).
 outputEntity(drifting(_278)=true).
+outputEntity(tuggingSpeed(_278)=true).
 outputEntity(trawlSpeed(_278)=true).
 outputEntity(trawlingMovement(_278)=true).
-outputEntity(tuggingSpeed(_278)=true).
 outputEntity(sarSpeed(_278)=true).
 outputEntity(sarMovement(_278)=true).
-outputEntity(movingSpeed(_278)=_274).
 outputEntity(trawlingMovement(_278)=false).
 outputEntity(sarMovement(_278)=false).
 outputEntity(underWay(_278)=true).
-outputEntity(trawling(_278)=true).
 outputEntity(anchoredOrMoored(_278)=true).
-outputEntity(rendezVous(_278,_280)=true).
 outputEntity(tugging(_278,_280)=true).
-outputEntity(pilotOps(_278,_280)=true).
+outputEntity(rendezVous(_278,_280)=true).
+outputEntity(trawling(_278)=true).
 outputEntity(inSAR(_278)=true).
 outputEntity(loitering(_278)=true).
+outputEntity(pilotOps(_278,_280)=true).
 
-event(entersArea(_478,_480)).
-event(gap_start(_478)).
-event(stop_start(_478)).
-event(slow_motion_start(_478)).
-event(change_in_speed_start(_478)).
-event(velocity(_478,_480,_482,_484)).
-event(change_in_heading(_478)).
-event(leavesArea(_478,_480)).
-event(gap_end(_478)).
-event(stop_end(_478)).
-event(slow_motion_end(_478)).
-event(change_in_speed_end(_478)).
-event(coord(_478,_480,_482)).
+event(entersArea(_490,_492)).
+event(gap_start(_490)).
+event(stop_start(_490)).
+event(slow_motion_start(_490)).
+event(change_in_speed_start(_490)).
+event(velocity(_490,_492,_494,_496)).
+event(change_in_heading(_490)).
+event(leavesArea(_490,_492)).
+event(gap_end(_490)).
+event(stop_end(_490)).
+event(slow_motion_end(_490)).
+event(change_in_speed_end(_490)).
+event(coord(_490,_492,_494)).
 
-simpleFluent(withinArea(_618,_620)=true).
-simpleFluent(gap(_618)=nearPorts).
-simpleFluent(gap(_618)=farFromPorts).
-simpleFluent(stopped(_618)=nearPorts).
-simpleFluent(stopped(_618)=farFromPorts).
-simpleFluent(lowSpeed(_618)=true).
-simpleFluent(changingSpeed(_618)=true).
-simpleFluent(highSpeedNearCoast(_618)=true).
-simpleFluent(drifting(_618)=true).
-simpleFluent(trawlSpeed(_618)=true).
-simpleFluent(trawlingMovement(_618)=true).
-simpleFluent(tuggingSpeed(_618)=true).
-simpleFluent(sarSpeed(_618)=true).
-simpleFluent(sarMovement(_618)=true).
-simpleFluent(movingSpeed(_618)=_614).
-simpleFluent(trawlingMovement(_618)=false).
-simpleFluent(sarMovement(_618)=false).
+simpleFluent(withinArea(_630,_632)=true).
+simpleFluent(gap(_630)=nearPorts).
+simpleFluent(gap(_630)=farFromPorts).
+simpleFluent(stopped(_630)=nearPorts).
+simpleFluent(stopped(_630)=farFromPorts).
+simpleFluent(lowSpeed(_630)=true).
+simpleFluent(changingSpeed(_630)=true).
+simpleFluent(highSpeedNearCoast(_630)=true).
+simpleFluent(movingSpeed(_630)=below).
+simpleFluent(movingSpeed(_630)=normal).
+simpleFluent(movingSpeed(_630)=above).
+simpleFluent(drifting(_630)=true).
+simpleFluent(tuggingSpeed(_630)=true).
+simpleFluent(trawlSpeed(_630)=true).
+simpleFluent(trawlingMovement(_630)=true).
+simpleFluent(sarSpeed(_630)=true).
+simpleFluent(sarMovement(_630)=true).
+simpleFluent(trawlingMovement(_630)=false).
+simpleFluent(sarMovement(_630)=false).
 
 
-sDFluent(underWay(_832)=true).
-sDFluent(trawling(_832)=true).
-sDFluent(anchoredOrMoored(_832)=true).
-sDFluent(rendezVous(_832,_834)=true).
-sDFluent(tugging(_832,_834)=true).
-sDFluent(pilotOps(_832,_834)=true).
-sDFluent(inSAR(_832)=true).
-sDFluent(loitering(_832)=true).
-sDFluent(proximity(_832,_834)=true).
+sDFluent(underWay(_856)=true).
+sDFluent(anchoredOrMoored(_856)=true).
+sDFluent(tugging(_856,_858)=true).
+sDFluent(rendezVous(_856,_858)=true).
+sDFluent(trawling(_856)=true).
+sDFluent(inSAR(_856)=true).
+sDFluent(loitering(_856)=true).
+sDFluent(pilotOps(_856,_858)=true).
+sDFluent(proximity(_856,_858)=true).
 
-index(entersArea(_888,_942),_888).
-index(gap_start(_888),_888).
-index(stop_start(_888),_888).
-index(slow_motion_start(_888),_888).
-index(change_in_speed_start(_888),_888).
-index(velocity(_888,_942,_944,_946),_888).
-index(change_in_heading(_888),_888).
-index(leavesArea(_888,_942),_888).
-index(gap_end(_888),_888).
-index(stop_end(_888),_888).
-index(slow_motion_end(_888),_888).
-index(change_in_speed_end(_888),_888).
-index(coord(_888,_942,_944),_888).
-index(withinArea(_888,_948)=true,_888).
-index(gap(_888)=nearPorts,_888).
-index(gap(_888)=farFromPorts,_888).
-index(stopped(_888)=nearPorts,_888).
-index(stopped(_888)=farFromPorts,_888).
-index(lowSpeed(_888)=true,_888).
-index(changingSpeed(_888)=true,_888).
-index(highSpeedNearCoast(_888)=true,_888).
-index(drifting(_888)=true,_888).
-index(trawlSpeed(_888)=true,_888).
-index(trawlingMovement(_888)=true,_888).
-index(tuggingSpeed(_888)=true,_888).
-index(sarSpeed(_888)=true,_888).
-index(sarMovement(_888)=true,_888).
-index(movingSpeed(_888)=_942,_888).
-index(trawlingMovement(_888)=false,_888).
-index(sarMovement(_888)=false,_888).
-index(underWay(_888)=true,_888).
-index(trawling(_888)=true,_888).
-index(anchoredOrMoored(_888)=true,_888).
-index(rendezVous(_888,_948)=true,_888).
-index(tugging(_888,_948)=true,_888).
-index(pilotOps(_888,_948)=true,_888).
-index(inSAR(_888)=true,_888).
-index(loitering(_888)=true,_888).
-index(proximity(_888,_948)=true,_888).
+index(entersArea(_912,_966),_912).
+index(gap_start(_912),_912).
+index(stop_start(_912),_912).
+index(slow_motion_start(_912),_912).
+index(change_in_speed_start(_912),_912).
+index(velocity(_912,_966,_968,_970),_912).
+index(change_in_heading(_912),_912).
+index(leavesArea(_912,_966),_912).
+index(gap_end(_912),_912).
+index(stop_end(_912),_912).
+index(slow_motion_end(_912),_912).
+index(change_in_speed_end(_912),_912).
+index(coord(_912,_966,_968),_912).
+index(withinArea(_912,_972)=true,_912).
+index(gap(_912)=nearPorts,_912).
+index(gap(_912)=farFromPorts,_912).
+index(stopped(_912)=nearPorts,_912).
+index(stopped(_912)=farFromPorts,_912).
+index(lowSpeed(_912)=true,_912).
+index(changingSpeed(_912)=true,_912).
+index(highSpeedNearCoast(_912)=true,_912).
+index(movingSpeed(_912)=below,_912).
+index(movingSpeed(_912)=normal,_912).
+index(movingSpeed(_912)=above,_912).
+index(drifting(_912)=true,_912).
+index(tuggingSpeed(_912)=true,_912).
+index(trawlSpeed(_912)=true,_912).
+index(trawlingMovement(_912)=true,_912).
+index(sarSpeed(_912)=true,_912).
+index(sarMovement(_912)=true,_912).
+index(trawlingMovement(_912)=false,_912).
+index(sarMovement(_912)=false,_912).
+index(underWay(_912)=true,_912).
+index(anchoredOrMoored(_912)=true,_912).
+index(tugging(_912,_972)=true,_912).
+index(rendezVous(_912,_972)=true,_912).
+index(trawling(_912)=true,_912).
+index(inSAR(_912)=true,_912).
+index(loitering(_912)=true,_912).
+index(pilotOps(_912,_972)=true,_912).
+index(proximity(_912,_972)=true,_912).
 
-cyclic(movingSpeed(_1296)=below).
 
-cachingOrder2(_1544, movingSpeed(_1544)=_1540) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1544),movingStatus(_1540).
+cachingOrder2(_1392, withinArea(_1392,_1394)=true) :- % level in dependency graph: 1, processing order in component: 1
+     vessel(_1392),areaType(_1394).
 
-cachingOrder2(_1520, withinArea(_1520,_1522)=true) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1520),areaType(_1522).
+cachingOrder2(_1620, gap(_1620)=farFromPorts) :- % level in dependency graph: 2, processing order in component: 1
+     vessel(_1620),portStatus(farFromPorts).
 
-cachingOrder2(_1498, lowSpeed(_1498)=true) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1498).
+cachingOrder2(_1636, gap(_1636)=nearPorts) :- % level in dependency graph: 2, processing order in component: 2
+     vessel(_1636),portStatus(nearPorts).
 
-cachingOrder2(_1476, changingSpeed(_1476)=true) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1476).
+cachingOrder2(_1598, highSpeedNearCoast(_1598)=true) :- % level in dependency graph: 2, processing order in component: 1
+     vessel(_1598).
 
-cachingOrder2(_1454, drifting(_1454)=true) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1454).
+cachingOrder2(_1560, trawlingMovement(_1560)=true) :- % level in dependency graph: 2, processing order in component: 1
+     vessel(_1560),vesselType(_1560,fishing).
 
-cachingOrder2(_1432, tuggingSpeed(_1432)=true) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1432).
+cachingOrder2(_1560, trawlingMovement(_1560)=false) :- % level in dependency graph: 2, processing order in component: 2
+     vessel(_1560),vesselType(_1560,fishing).
 
-cachingOrder2(_1410, sarSpeed(_1410)=true) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1410),vesselType(_1410,sar).
+cachingOrder2(_2264, stopped(_2264)=farFromPorts) :- % level in dependency graph: 3, processing order in component: 1
+     vessel(_2264),portStatus(farFromPorts).
 
-cachingOrder2(_1372, sarMovement(_1372)=true) :- % level in dependency graph: 1, processing order in component: 1
-     vessel(_1372),vesselType(_1372,sar).
+cachingOrder2(_2280, stopped(_2280)=nearPorts) :- % level in dependency graph: 3, processing order in component: 2
+     vessel(_2280),portStatus(nearPorts).
 
-cachingOrder2(_1372, sarMovement(_1372)=false) :- % level in dependency graph: 1, processing order in component: 2
-     vessel(_1372),vesselType(_1372,sar).
+cachingOrder2(_2242, lowSpeed(_2242)=true) :- % level in dependency graph: 3, processing order in component: 1
+     vessel(_2242).
 
-cachingOrder2(_2490, gap(_2490)=farFromPorts) :- % level in dependency graph: 2, processing order in component: 1
-     vessel(_2490),portStatus(farFromPorts).
+cachingOrder2(_2220, changingSpeed(_2220)=true) :- % level in dependency graph: 3, processing order in component: 1
+     vessel(_2220).
 
-cachingOrder2(_2506, gap(_2506)=nearPorts) :- % level in dependency graph: 2, processing order in component: 2
-     vessel(_2506),portStatus(nearPorts).
+cachingOrder2(_2166, movingSpeed(_2166)=above) :- % level in dependency graph: 3, processing order in component: 1
+     vessel(_2166),movingStatus(above).
 
-cachingOrder2(_2468, highSpeedNearCoast(_2468)=true) :- % level in dependency graph: 2, processing order in component: 1
-     vessel(_2468).
+cachingOrder2(_2182, movingSpeed(_2182)=normal) :- % level in dependency graph: 3, processing order in component: 2
+     vessel(_2182),movingStatus(normal).
 
-cachingOrder2(_2446, trawlSpeed(_2446)=true) :- % level in dependency graph: 2, processing order in component: 1
-     vessel(_2446),vesselType(_2446,fishing).
+cachingOrder2(_2198, movingSpeed(_2198)=below) :- % level in dependency graph: 3, processing order in component: 3
+     vessel(_2198),movingStatus(below).
 
-cachingOrder2(_2408, trawlingMovement(_2408)=true) :- % level in dependency graph: 2, processing order in component: 1
-     vessel(_2408),vesselType(_2408,fishing).
+cachingOrder2(_2144, tuggingSpeed(_2144)=true) :- % level in dependency graph: 3, processing order in component: 1
+     vessel(_2144).
 
-cachingOrder2(_2408, trawlingMovement(_2408)=false) :- % level in dependency graph: 2, processing order in component: 2
-     vessel(_2408),vesselType(_2408,fishing).
+cachingOrder2(_2122, trawlSpeed(_2122)=true) :- % level in dependency graph: 3, processing order in component: 1
+     vessel(_2122),vesselType(_2122,fishing).
 
-cachingOrder2(_2386, underWay(_2386)=true) :- % level in dependency graph: 2, processing order in component: 1
-     vessel(_2386).
+cachingOrder2(_2100, sarSpeed(_2100)=true) :- % level in dependency graph: 3, processing order in component: 1
+     vessel(_2100),vesselType(_2100,sar).
 
-cachingOrder2(_2362, tugging(_2362,_2364)=true) :- % level in dependency graph: 2, processing order in component: 1
-     vpair(_2362,_2364).
+cachingOrder2(_3262, sarMovement(_3262)=true) :- % level in dependency graph: 4, processing order in component: 1
+     vessel(_3262),vesselType(_3262,sar).
 
-cachingOrder2(_2338, pilotOps(_2338,_2340)=true) :- % level in dependency graph: 2, processing order in component: 1
-     vpair(_2338,_2340).
+cachingOrder2(_3262, sarMovement(_3262)=false) :- % level in dependency graph: 4, processing order in component: 2
+     vessel(_3262),vesselType(_3262,sar).
 
-cachingOrder2(_2316, inSAR(_2316)=true) :- % level in dependency graph: 2, processing order in component: 1
-     vessel(_2316).
+cachingOrder2(_3240, underWay(_3240)=true) :- % level in dependency graph: 4, processing order in component: 1
+     vessel(_3240).
 
-cachingOrder2(_3390, stopped(_3390)=farFromPorts) :- % level in dependency graph: 3, processing order in component: 1
-     vessel(_3390),portStatus(farFromPorts).
+cachingOrder2(_3218, anchoredOrMoored(_3218)=true) :- % level in dependency graph: 4, processing order in component: 1
+     vessel(_3218).
 
-cachingOrder2(_3406, stopped(_3406)=nearPorts) :- % level in dependency graph: 3, processing order in component: 2
-     vessel(_3406),portStatus(nearPorts).
+cachingOrder2(_3194, tugging(_3194,_3196)=true) :- % level in dependency graph: 4, processing order in component: 1
+     vpair(_3194,_3196).
 
-cachingOrder2(_3368, trawling(_3368)=true) :- % level in dependency graph: 3, processing order in component: 1
-     vessel(_3368).
+cachingOrder2(_3170, rendezVous(_3170,_3172)=true) :- % level in dependency graph: 4, processing order in component: 1
+     vpair(_3170,_3172).
 
-cachingOrder2(_3730, anchoredOrMoored(_3730)=true) :- % level in dependency graph: 4, processing order in component: 1
-     vessel(_3730).
+cachingOrder2(_3148, trawling(_3148)=true) :- % level in dependency graph: 4, processing order in component: 1
+     vessel(_3148).
 
-cachingOrder2(_3706, rendezVous(_3706,_3708)=true) :- % level in dependency graph: 4, processing order in component: 1
-     vpair(_3706,_3708).
+cachingOrder2(_3124, pilotOps(_3124,_3126)=true) :- % level in dependency graph: 4, processing order in component: 1
+     vpair(_3124,_3126).
 
-cachingOrder2(_3958, loitering(_3958)=true) :- % level in dependency graph: 5, processing order in component: 1
-     vessel(_3958).
+cachingOrder2(_4030, drifting(_4030)=true) :- % level in dependency graph: 5, processing order in component: 1
+     vessel(_4030).
+
+cachingOrder2(_4008, inSAR(_4008)=true) :- % level in dependency graph: 5, processing order in component: 1
+     vessel(_4008).
+
+cachingOrder2(_3986, loitering(_3986)=true) :- % level in dependency graph: 5, processing order in component: 1
+     vessel(_3986).
 
 collectGrounds([entersArea(_678,_692), gap_start(_678), stop_start(_678), slow_motion_start(_678), change_in_speed_start(_678), velocity(_678,_692,_694,_696), change_in_heading(_678), leavesArea(_678,_692), gap_end(_678), stop_end(_678), slow_motion_end(_678), change_in_speed_end(_678), coord(_678,_692,_694)],vessel(_678)).
 
 collectGrounds([proximity(_666,_668)=true],vpair(_666,_668)).
 
-dgrounded(withinArea(_1670,_1672)=true, vessel(_1670)).
-dgrounded(gap(_1628)=nearPorts, vessel(_1628)).
-dgrounded(gap(_1586)=farFromPorts, vessel(_1586)).
-dgrounded(stopped(_1544)=nearPorts, vessel(_1544)).
-dgrounded(stopped(_1502)=farFromPorts, vessel(_1502)).
-dgrounded(lowSpeed(_1470)=true, vessel(_1470)).
-dgrounded(changingSpeed(_1438)=true, vessel(_1438)).
-dgrounded(highSpeedNearCoast(_1406)=true, vessel(_1406)).
-dgrounded(drifting(_1374)=true, vessel(_1374)).
-dgrounded(trawlSpeed(_1330)=true, vessel(_1330)).
-dgrounded(trawlingMovement(_1286)=true, vessel(_1286)).
-dgrounded(tuggingSpeed(_1254)=true, vessel(_1254)).
-dgrounded(sarSpeed(_1210)=true, vessel(_1210)).
-dgrounded(sarMovement(_1166)=true, vessel(_1166)).
-dgrounded(movingSpeed(_1124)=_1120, vessel(_1124)).
+dgrounded(withinArea(_1754,_1756)=true, vessel(_1754)).
+dgrounded(gap(_1712)=nearPorts, vessel(_1712)).
+dgrounded(gap(_1670)=farFromPorts, vessel(_1670)).
+dgrounded(stopped(_1628)=nearPorts, vessel(_1628)).
+dgrounded(stopped(_1586)=farFromPorts, vessel(_1586)).
+dgrounded(lowSpeed(_1554)=true, vessel(_1554)).
+dgrounded(changingSpeed(_1522)=true, vessel(_1522)).
+dgrounded(highSpeedNearCoast(_1490)=true, vessel(_1490)).
+dgrounded(movingSpeed(_1448)=below, vessel(_1448)).
+dgrounded(movingSpeed(_1406)=normal, vessel(_1406)).
+dgrounded(movingSpeed(_1364)=above, vessel(_1364)).
+dgrounded(drifting(_1332)=true, vessel(_1332)).
+dgrounded(tuggingSpeed(_1300)=true, vessel(_1300)).
+dgrounded(trawlSpeed(_1256)=true, vessel(_1256)).
+dgrounded(trawlingMovement(_1212)=true, vessel(_1212)).
+dgrounded(sarSpeed(_1168)=true, vessel(_1168)).
+dgrounded(sarMovement(_1124)=true, vessel(_1124)).
 dgrounded(trawlingMovement(_1080)=false, vessel(_1080)).
 dgrounded(sarMovement(_1036)=false, vessel(_1036)).
 dgrounded(underWay(_1004)=true, vessel(_1004)).
-dgrounded(trawling(_972)=true, vessel(_972)).
-dgrounded(anchoredOrMoored(_940)=true, vessel(_940)).
-dgrounded(rendezVous(_904,_906)=true, vpair(_904,_906)).
-dgrounded(tugging(_868,_870)=true, vpair(_868,_870)).
-dgrounded(pilotOps(_832,_834)=true, vpair(_832,_834)).
-dgrounded(inSAR(_800)=true, vessel(_800)).
-dgrounded(loitering(_768)=true, vessel(_768)).
+dgrounded(anchoredOrMoored(_972)=true, vessel(_972)).
+dgrounded(tugging(_936,_938)=true, vpair(_936,_938)).
+dgrounded(rendezVous(_900,_902)=true, vpair(_900,_902)).
+dgrounded(trawling(_868)=true, vessel(_868)).
+dgrounded(inSAR(_836)=true, vessel(_836)).
+dgrounded(loitering(_804)=true, vessel(_804)).
+dgrounded(pilotOps(_768,_770)=true, vpair(_768,_770)).

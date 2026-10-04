@@ -1,0 +1,453 @@
+[
+ {
+  "model": "kimi",
+  "n": 0,
+  "trace_step": 8,
+  "mode": "overwrite",
+  "new_block": [
+   "declarations",
+   "simple"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_00.prolog",
+  "chars": 1379
+ },
+ {
+  "model": "kimi",
+  "n": 1,
+  "trace_step": 19,
+  "mode": "overwrite",
+  "new_block": [
+   "declarations",
+   "simple"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_01.prolog",
+  "chars": 1391
+ },
+ {
+  "model": "kimi",
+  "n": 2,
+  "trace_step": 33,
+  "mode": "append",
+  "new_block": [
+   "highSpeedNearCoast"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_02.prolog",
+  "chars": 2279
+ },
+ {
+  "model": "kimi",
+  "n": 3,
+  "trace_step": 47,
+  "mode": "append",
+  "new_block": [
+   "trawlSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_03.prolog",
+  "chars": 3066
+ },
+ {
+  "model": "kimi",
+  "n": 4,
+  "trace_step": 55,
+  "mode": "overwrite",
+  "new_block": [
+   "declarations",
+   "highSpeedNearCoast",
+   "simple",
+   "trawlSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_04.prolog",
+  "chars": 3083
+ },
+ {
+  "model": "kimi",
+  "n": 5,
+  "trace_step": 63,
+  "mode": "overwrite",
+  "new_block": [
+   "declarations",
+   "highSpeedNearCoast",
+   "simple",
+   "trawlSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_05.prolog",
+  "chars": 3074
+ },
+ {
+  "model": "kimi",
+  "n": 6,
+  "trace_step": 73,
+  "mode": "append",
+  "new_block": [
+   "trawlingMovement"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_06.prolog",
+  "chars": 3659
+ },
+ {
+  "model": "kimi",
+  "n": 7,
+  "trace_step": 84,
+  "mode": "append",
+  "new_block": [
+   "lowSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_07.prolog",
+  "chars": 4245
+ },
+ {
+  "model": "kimi",
+  "n": 8,
+  "trace_step": 93,
+  "mode": "append",
+  "new_block": [
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_08.prolog",
+  "chars": 5090
+ },
+ {
+  "model": "kimi",
+  "n": 9,
+  "trace_step": 99,
+  "mode": "append",
+  "new_block": [
+   "sarSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_09.prolog",
+  "chars": 5660
+ },
+ {
+  "model": "kimi",
+  "n": 10,
+  "trace_step": 105,
+  "mode": "append",
+  "new_block": [
+   "changingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_10.prolog",
+  "chars": 6304
+ },
+ {
+  "model": "kimi",
+  "n": 11,
+  "trace_step": 116,
+  "mode": "append",
+  "new_block": [
+   "movingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_11.prolog",
+  "chars": 7710
+ },
+ {
+  "model": "kimi",
+  "n": 12,
+  "trace_step": 124,
+  "mode": "append",
+  "new_block": [
+   "trawling"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_12.prolog",
+  "chars": 8169
+ },
+ {
+  "model": "kimi",
+  "n": 13,
+  "trace_step": 132,
+  "mode": "append",
+  "new_block": [
+   "anchoredOrMoored"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_13.prolog",
+  "chars": 9107
+ },
+ {
+  "model": "kimi",
+  "n": 14,
+  "trace_step": 133,
+  "mode": "append",
+  "new_block": [
+   "anchoredOrMoored"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_14.prolog",
+  "chars": 10040
+ },
+ {
+  "model": "kimi",
+  "n": 15,
+  "trace_step": 135,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "declarations",
+   "highSpeedNearCoast",
+   "lowSpeed",
+   "movingSpeed",
+   "sarSpeed",
+   "simple",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_15.prolog",
+  "chars": 8656
+ },
+ {
+  "model": "kimi",
+  "n": 16,
+  "trace_step": 143,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "tugging"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_16.prolog",
+  "chars": 9390
+ },
+ {
+  "model": "kimi",
+  "n": 17,
+  "trace_step": 157,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "declarations",
+   "highSpeedNearCoast",
+   "lowSpeed",
+   "movingSpeed",
+   "sarSpeed",
+   "simple",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_17.prolog",
+  "chars": 9395
+ },
+ {
+  "model": "kimi",
+  "n": 18,
+  "trace_step": 160,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "declarations",
+   "highSpeedNearCoast",
+   "lowSpeed",
+   "movingSpeed",
+   "sarSpeed",
+   "simple",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_18.prolog",
+  "chars": 9353
+ },
+ {
+  "model": "kimi",
+  "n": 19,
+  "trace_step": 162,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "declarations",
+   "highSpeedNearCoast",
+   "lowSpeed",
+   "movingSpeed",
+   "sarSpeed",
+   "simple",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_19.prolog",
+  "chars": 9394
+ },
+ {
+  "model": "kimi",
+  "n": 20,
+  "trace_step": 183,
+  "mode": "overwrite",
+  "new_block": [],
+  "agent_compile_status": "error",
+  "file": "snapshots/kimi_20.prolog",
+  "chars": 0
+ },
+ {
+  "model": "kimi",
+  "n": 21,
+  "trace_step": 185,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "declarations",
+   "highSpeedNearCoast",
+   "lowSpeed",
+   "movingSpeed",
+   "sarSpeed",
+   "simple",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_21.prolog",
+  "chars": 9462
+ },
+ {
+  "model": "kimi",
+  "n": 22,
+  "trace_step": 187,
+  "mode": "append",
+  "new_block": [
+   "temporary"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_22.prolog",
+  "chars": 9758
+ },
+ {
+  "model": "kimi",
+  "n": 23,
+  "trace_step": 195,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "declarations",
+   "highSpeedNearCoast",
+   "lowSpeed",
+   "movingSpeed",
+   "sarSpeed",
+   "simple",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_23.prolog",
+  "chars": 9462
+ },
+ {
+  "model": "kimi",
+  "n": 24,
+  "trace_step": 204,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "declarations",
+   "highSpeedNearCoast",
+   "lowSpeed",
+   "movingSpeed",
+   "sarSpeed",
+   "simple",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_24.prolog",
+  "chars": 9463
+ },
+ {
+  "model": "kimi",
+  "n": 25,
+  "trace_step": 222,
+  "mode": "append",
+  "new_block": [
+   "sarMovement"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_25.prolog",
+  "chars": 9959
+ },
+ {
+  "model": "kimi",
+  "n": 26,
+  "trace_step": 233,
+  "mode": "append",
+  "new_block": [
+   "pilotOps",
+   "stopped"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_26.prolog",
+  "chars": 11504
+ },
+ {
+  "model": "kimi",
+  "n": 27,
+  "trace_step": 253,
+  "mode": "append",
+  "new_block": [
+   "drifting"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_27.prolog",
+  "chars": 12235
+ },
+ {
+  "model": "kimi",
+  "n": 28,
+  "trace_step": 257,
+  "mode": "append",
+  "new_block": [
+   "inSAR"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_28.prolog",
+  "chars": 12505
+ },
+ {
+  "model": "kimi",
+  "n": 29,
+  "trace_step": 261,
+  "mode": "append",
+  "new_block": [
+   "loitering"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/kimi_29.prolog",
+  "chars": 13019
+ }
+]

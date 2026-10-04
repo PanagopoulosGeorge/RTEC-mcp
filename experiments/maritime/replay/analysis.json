@@ -1,0 +1,884 @@
+{
+ "minimax": {
+  "curve": [
+   {
+    "n": 0,
+    "status": "ok",
+    "micro_f1": 0.713,
+    "macro_f1": 0.095
+   },
+   {
+    "n": 1,
+    "status": "ok",
+    "micro_f1": 0.714,
+    "macro_f1": 0.143
+   },
+   {
+    "n": 2,
+    "status": "ok",
+    "micro_f1": 0.713,
+    "macro_f1": 0.165
+   },
+   {
+    "n": 3,
+    "status": "ok",
+    "micro_f1": 0.711,
+    "macro_f1": 0.183
+   },
+   {
+    "n": 4,
+    "status": "ok",
+    "micro_f1": 0.715,
+    "macro_f1": 0.231
+   },
+   {
+    "n": 5,
+    "status": "ok",
+    "micro_f1": 0.764,
+    "macro_f1": 0.255
+   },
+   {
+    "n": 6,
+    "status": "ok",
+    "micro_f1": 0.736,
+    "macro_f1": 0.256
+   },
+   {
+    "n": 7,
+    "status": "ok",
+    "micro_f1": 0.739,
+    "macro_f1": 0.304
+   },
+   {
+    "n": 8,
+    "status": "ok",
+    "micro_f1": 0.778,
+    "macro_f1": 0.361
+   },
+   {
+    "n": 9,
+    "status": "ok",
+    "micro_f1": 0.776,
+    "macro_f1": 0.369
+   },
+   {
+    "n": 10,
+    "status": "ok",
+    "micro_f1": 0.804,
+    "macro_f1": 0.417
+   },
+   {
+    "n": 11,
+    "status": "run_error: cachingOrder2/2: Unknown procedure: vpair/2"
+   },
+   {
+    "n": 12,
+    "status": "run_error: cachingOrder2/2: Unknown procedure: vpair/2"
+   },
+   {
+    "n": 13,
+    "status": "ok",
+    "micro_f1": 0.804,
+    "macro_f1": 0.417
+   },
+   {
+    "n": 14,
+    "status": "ok",
+    "micro_f1": 0.804,
+    "macro_f1": 0.417
+   },
+   {
+    "n": 15,
+    "status": "ok",
+    "micro_f1": 0.804,
+    "macro_f1": 0.417
+   },
+   {
+    "n": 16,
+    "status": "ok",
+    "micro_f1": 0.804,
+    "macro_f1": 0.417
+   },
+   {
+    "n": 17,
+    "status": "ok",
+    "micro_f1": 0.757,
+    "macro_f1": 0.418
+   },
+   {
+    "n": 18,
+    "status": "ok",
+    "micro_f1": 0.757,
+    "macro_f1": 0.418
+   },
+   {
+    "n": 19,
+    "status": "ok",
+    "micro_f1": 0.757,
+    "macro_f1": 0.418
+   },
+   {
+    "n": 20,
+    "status": "run_error: is/2: Arguments are not sufficiently instantiated"
+   },
+   {
+    "n": 21,
+    "status": "run_error: '<meta-call>'/1: Unknown procedure: vessel/1"
+   },
+   {
+    "n": 22,
+    "status": "ok",
+    "micro_f1": 0.746,
+    "macro_f1": 0.42
+   },
+   {
+    "n": 23,
+    "status": "ok",
+    "micro_f1": 0.732,
+    "macro_f1": 0.421
+   },
+   {
+    "n": 24,
+    "status": "ok",
+    "micro_f1": 0.737,
+    "macro_f1": 0.468
+   }
+  ],
+  "activities": [
+   {
+    "fluent": "gap",
+    "value": "nearPorts",
+    "first_snapshot": 0,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "gap",
+    "value": "farFromPorts",
+    "first_snapshot": 0,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "lowSpeed",
+    "value": "true",
+    "first_snapshot": 4,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      4,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "changingSpeed",
+    "value": "true",
+    "first_snapshot": 7,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "highSpeedNearCoast",
+    "value": "true",
+    "first_snapshot": 1,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      1,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "movingSpeed",
+    "value": "below",
+    "first_snapshot": 8,
+    "first_f1": 0.379,
+    "final_f1": 0.379,
+    "changes": [
+     [
+      8,
+      0.379
+     ]
+    ]
+   },
+   {
+    "fluent": "movingSpeed",
+    "value": "normal",
+    "first_snapshot": 8,
+    "first_f1": 0.507,
+    "final_f1": 0.507,
+    "changes": [
+     [
+      8,
+      0.507
+     ]
+    ]
+   },
+   {
+    "fluent": "movingSpeed",
+    "value": "above",
+    "first_snapshot": 8,
+    "first_f1": 0.31,
+    "final_f1": 0.31,
+    "changes": [
+     [
+      8,
+      0.31
+     ]
+    ]
+   },
+   {
+    "fluent": "drifting",
+    "value": "true",
+    "first_snapshot": 22,
+    "first_f1": 0.062,
+    "final_f1": 0.062,
+    "changes": [
+     [
+      22,
+      0.062
+     ]
+    ]
+   },
+   {
+    "fluent": "tuggingSpeed",
+    "value": "true",
+    "first_snapshot": 5,
+    "first_f1": 0.517,
+    "final_f1": 0.517,
+    "changes": [
+     [
+      5,
+      0.517
+     ]
+    ]
+   },
+   {
+    "fluent": "trawlSpeed",
+    "value": "true",
+    "first_snapshot": 2,
+    "first_f1": 0.463,
+    "final_f1": 0.463,
+    "changes": [
+     [
+      2,
+      0.463
+     ]
+    ]
+   },
+   {
+    "fluent": "trawlingMovement",
+    "value": "true",
+    "first_snapshot": 3,
+    "first_f1": 0.383,
+    "final_f1": 0.383,
+    "changes": [
+     [
+      3,
+      0.383
+     ]
+    ]
+   },
+   {
+    "fluent": "sarSpeed",
+    "value": "true",
+    "first_snapshot": 6,
+    "first_f1": 0.013,
+    "final_f1": 0.013,
+    "changes": [
+     [
+      6,
+      0.013
+     ]
+    ]
+   },
+   {
+    "fluent": "sarMovement",
+    "value": "true",
+    "first_snapshot": 17,
+    "first_f1": 0.016,
+    "final_f1": 0.016,
+    "changes": [
+     [
+      17,
+      0.016
+     ]
+    ]
+   },
+   {
+    "fluent": "trawlingMovement",
+    "value": "false",
+    "first_snapshot": 3,
+    "first_f1": 0.0,
+    "final_f1": 0.0,
+    "changes": [
+     [
+      3,
+      0.0
+     ]
+    ]
+   },
+   {
+    "fluent": "sarMovement",
+    "value": "false",
+    "first_snapshot": 17,
+    "first_f1": 0.0,
+    "final_f1": 0.0,
+    "changes": [
+     [
+      17,
+      0.0
+     ]
+    ]
+   },
+   {
+    "fluent": "anchoredOrMoored",
+    "value": "true",
+    "first_snapshot": 10,
+    "first_f1": 0.995,
+    "final_f1": 0.995,
+    "changes": [
+     [
+      10,
+      0.995
+     ]
+    ]
+   },
+   {
+    "fluent": "loitering",
+    "value": "true",
+    "first_snapshot": 24,
+    "first_f1": 0.989,
+    "final_f1": 0.989,
+    "changes": [
+     [
+      24,
+      0.989
+     ]
+    ]
+   },
+   {
+    "fluent": "pilotOps",
+    "value": "true",
+    "first_snapshot": 18,
+    "first_f1": 0.0,
+    "final_f1": 0.0,
+    "changes": [
+     [
+      18,
+      0.0
+     ]
+    ]
+   },
+   {
+    "fluent": "trawling",
+    "value": "true",
+    "first_snapshot": 9,
+    "first_f1": 0.182,
+    "final_f1": 0.182,
+    "changes": [
+     [
+      9,
+      0.182
+     ]
+    ]
+   },
+   {
+    "fluent": "inSAR",
+    "value": "true",
+    "first_snapshot": 23,
+    "first_f1": 0.005,
+    "final_f1": 0.005,
+    "changes": [
+     [
+      23,
+      0.005
+     ]
+    ]
+   }
+  ]
+ },
+ "kimi": {
+  "curve": [
+   {
+    "n": 0,
+    "status": "ok",
+    "micro_f1": 0.611,
+    "macro_f1": 0.073
+   },
+   {
+    "n": 1,
+    "status": "ok",
+    "micro_f1": 0.611,
+    "macro_f1": 0.073
+   },
+   {
+    "n": 2,
+    "status": "ok",
+    "micro_f1": 0.606,
+    "macro_f1": 0.077
+   },
+   {
+    "n": 3,
+    "status": "run_error: >/2: Arguments are not sufficiently instantiated"
+   },
+   {
+    "n": 4,
+    "status": "ok",
+    "micro_f1": 0.584,
+    "macro_f1": 0.081
+   },
+   {
+    "n": 5,
+    "status": "ok",
+    "micro_f1": 0.604,
+    "macro_f1": 0.092
+   },
+   {
+    "n": 6,
+    "status": "ok",
+    "micro_f1": 0.543,
+    "macro_f1": 0.094
+   },
+   {
+    "n": 7,
+    "status": "ok",
+    "micro_f1": 0.547,
+    "macro_f1": 0.142
+   },
+   {
+    "n": 8,
+    "status": "ok",
+    "micro_f1": 0.597,
+    "macro_f1": 0.166
+   },
+   {
+    "n": 9,
+    "status": "ok",
+    "micro_f1": 0.577,
+    "macro_f1": 0.167
+   },
+   {
+    "n": 10,
+    "status": "ok",
+    "micro_f1": 0.58,
+    "macro_f1": 0.215
+   },
+   {
+    "n": 11,
+    "status": "ok",
+    "micro_f1": 0.607,
+    "macro_f1": 0.238
+   },
+   {
+    "n": 12,
+    "status": "ok",
+    "micro_f1": 0.605,
+    "macro_f1": 0.244
+   },
+   {
+    "n": 13,
+    "status": "ok",
+    "micro_f1": 0.628,
+    "macro_f1": 0.283
+   },
+   {
+    "n": 14,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 15,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 16,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 17,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 18,
+    "status": "run_error: '<meta-call>'/1: Unknown procedure: vpair/2"
+   },
+   {
+    "n": 19,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 20,
+    "status": "compile_error"
+   },
+   {
+    "n": 21,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 22,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 23,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 24,
+    "status": "ok",
+    "micro_f1": 0.63,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 25,
+    "status": "ok",
+    "micro_f1": 0.607,
+    "macro_f1": 0.285
+   },
+   {
+    "n": 26,
+    "status": "ok",
+    "micro_f1": 0.607,
+    "macro_f1": 0.333
+   },
+   {
+    "n": 27,
+    "status": "ok",
+    "micro_f1": 0.6,
+    "macro_f1": 0.336
+   },
+   {
+    "n": 28,
+    "status": "ok",
+    "micro_f1": 0.584,
+    "macro_f1": 0.336
+   },
+   {
+    "n": 29,
+    "status": "ok",
+    "micro_f1": 0.586,
+    "macro_f1": 0.352
+   }
+  ],
+  "activities": [
+   {
+    "fluent": "gap",
+    "value": "nearPorts",
+    "first_snapshot": 0,
+    "first_f1": 0.612,
+    "final_f1": 0.612,
+    "changes": [
+     [
+      0,
+      0.612
+     ]
+    ]
+   },
+   {
+    "fluent": "gap",
+    "value": "farFromPorts",
+    "first_snapshot": 0,
+    "first_f1": 0.913,
+    "final_f1": 0.913,
+    "changes": [
+     [
+      0,
+      0.913
+     ]
+    ]
+   },
+   {
+    "fluent": "lowSpeed",
+    "value": "true",
+    "first_snapshot": 7,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      7,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "changingSpeed",
+    "value": "true",
+    "first_snapshot": 10,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      10,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "highSpeedNearCoast",
+    "value": "true",
+    "first_snapshot": 2,
+    "first_f1": 0.098,
+    "final_f1": 0.098,
+    "changes": [
+     [
+      2,
+      0.098
+     ]
+    ]
+   },
+   {
+    "fluent": "movingSpeed",
+    "value": "below",
+    "first_snapshot": 11,
+    "first_f1": 0.0,
+    "final_f1": 0.0,
+    "changes": [
+     [
+      11,
+      0.0
+     ]
+    ]
+   },
+   {
+    "fluent": "movingSpeed",
+    "value": "normal",
+    "first_snapshot": 11,
+    "first_f1": 0.488,
+    "final_f1": 0.488,
+    "changes": [
+     [
+      11,
+      0.488
+     ]
+    ]
+   },
+   {
+    "fluent": "movingSpeed",
+    "value": "above",
+    "first_snapshot": 11,
+    "first_f1": 0.0,
+    "final_f1": 0.0,
+    "changes": [
+     [
+      11,
+      0.0
+     ]
+    ]
+   },
+   {
+    "fluent": "drifting",
+    "value": "true",
+    "first_snapshot": 27,
+    "first_f1": 0.062,
+    "final_f1": 0.062,
+    "changes": [
+     [
+      27,
+      0.062
+     ]
+    ]
+   },
+   {
+    "fluent": "tuggingSpeed",
+    "value": "true",
+    "first_snapshot": 8,
+    "first_f1": 0.517,
+    "final_f1": 0.517,
+    "changes": [
+     [
+      8,
+      0.517
+     ]
+    ]
+   },
+   {
+    "fluent": "trawlSpeed",
+    "value": "true",
+    "first_snapshot": 4,
+    "first_f1": 0.082,
+    "final_f1": 0.313,
+    "changes": [
+     [
+      4,
+      0.082
+     ],
+     [
+      5,
+      0.313
+     ]
+    ]
+   },
+   {
+    "fluent": "trawlingMovement",
+    "value": "true",
+    "first_snapshot": 6,
+    "first_f1": 0.038,
+    "final_f1": 0.038,
+    "changes": [
+     [
+      6,
+      0.038
+     ]
+    ]
+   },
+   {
+    "fluent": "sarSpeed",
+    "value": "true",
+    "first_snapshot": 9,
+    "first_f1": 0.013,
+    "final_f1": 0.013,
+    "changes": [
+     [
+      9,
+      0.013
+     ]
+    ]
+   },
+   {
+    "fluent": "sarMovement",
+    "value": "true",
+    "first_snapshot": 25,
+    "first_f1": 0.016,
+    "final_f1": 0.016,
+    "changes": [
+     [
+      25,
+      0.016
+     ]
+    ]
+   },
+   {
+    "fluent": "trawlingMovement",
+    "value": "false",
+    "first_snapshot": 6,
+    "first_f1": 0.0,
+    "final_f1": 0.0,
+    "changes": [
+     [
+      6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "fluent": "sarMovement",
+    "value": "false",
+    "first_snapshot": 25,
+    "first_f1": 0.0,
+    "final_f1": 0.0,
+    "changes": [
+     [
+      25,
+      0.0
+     ]
+    ]
+   },
+   {
+    "fluent": "anchoredOrMoored",
+    "value": "true",
+    "first_snapshot": 13,
+    "first_f1": 0.832,
+    "final_f1": 0.863,
+    "changes": [
+     [
+      13,
+      0.832
+     ],
+     [
+      14,
+      0.863
+     ]
+    ]
+   },
+   {
+    "fluent": "loitering",
+    "value": "true",
+    "first_snapshot": 29,
+    "first_f1": 0.334,
+    "final_f1": 0.334,
+    "changes": [
+     [
+      29,
+      0.334
+     ]
+    ]
+   },
+   {
+    "fluent": "pilotOps",
+    "value": "true",
+    "first_snapshot": 26,
+    "first_f1": 1.0,
+    "final_f1": 1.0,
+    "changes": [
+     [
+      26,
+      1.0
+     ]
+    ]
+   },
+   {
+    "fluent": "trawling",
+    "value": "true",
+    "first_snapshot": 12,
+    "first_f1": 0.121,
+    "final_f1": 0.121,
+    "changes": [
+     [
+      12,
+      0.121
+     ]
+    ]
+   },
+   {
+    "fluent": "inSAR",
+    "value": "true",
+    "first_snapshot": 28,
+    "first_f1": 0.003,
+    "final_f1": 0.003,
+    "changes": [
+     [
+      28,
+      0.003
+     ]
+    ]
+   }
+  ]
+ }
+}

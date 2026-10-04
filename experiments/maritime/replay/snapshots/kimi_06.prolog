@@ -1,0 +1,110 @@
+
+% --- simple fluents ---
+
+% withinArea is needed to decide whether a gap starts near ports
+initiatedAt(withinArea(Vessel, AreaType)=true, T) :-
+    happensAt(entersArea(Vessel, Area), T),
+    bigAreaType(Area, AreaType).
+
+terminatedAt(withinArea(Vessel, AreaType)=true, T) :-
+    happensAt(leavesArea(Vessel, Area), T),
+    bigAreaType(Area, AreaType).
+
+% gap: communication gap with location-sensitive value
+initiatedAt(gap(Vessel)=nearPorts, T) :-
+    happensAt(gap_start(Vessel), T),
+    holdsAt(withinArea(Vessel, nearPorts)=true, T).
+
+initiatedAt(gap(Vessel)=farFromPorts, T) :-
+    happensAt(gap_start(Vessel), T),
+    \+ holdsAt(withinArea(Vessel, nearPorts)=true, T).
+
+terminatedAt(gap(Vessel)=_Status, T) :-
+    happensAt(gap_end(Vessel), T).
+
+% --- highSpeedNearCoast ---
+
+initiatedAt(highSpeedNearCoast(Vessel)=true, T) :-
+    happensAt(velocity(Vessel, Speed, _COG, _TH), T),
+    thresholds(hcNearCoastMax, Limit),
+    Speed > Limit,
+    holdsAt(withinArea(Vessel, nearCoast)=true, T).
+
+terminatedAt(highSpeedNearCoast(Vessel)=true, T) :-
+    happensAt(velocity(Vessel, Speed, _COG, _TH), T),
+    thresholds(hcNearCoastMax, Limit),
+    Speed < Limit,
+    holdsAt(highSpeedNearCoast(Vessel)=true, T).
+
+terminatedAt(highSpeedNearCoast(Vessel)=true, T) :-
+    happensAt(end(withinArea(Vessel, nearCoast)=true), T),
+    holdsAt(highSpeedNearCoast(Vessel)=true, T).
+
+% --- trawlSpeed ---
+
+initiatedAt(trawlSpeed(Vessel)=true, T) :-
+    happensAt(velocity(Vessel, Speed, _COG, _TH), T),
+    thresholds(trawlspeedMin, Min),
+    thresholds(trawlspeedMax, Max),
+    Speed >= Min,
+    Speed =< Max,
+    holdsAt(withinArea(Vessel, fishing)=true, T).
+
+terminatedAt(trawlSpeed(Vessel)=true, T) :-
+    happensAt(velocity(Vessel, Speed, _COG, _TH), T),
+    thresholds(trawlspeedMin, Min),
+    Speed < Min,
+    holdsAt(trawlSpeed(Vessel)=true, T).
+
+terminatedAt(trawlSpeed(Vessel)=true, T) :-
+    happensAt(velocity(Vessel, Speed, _COG, _TH), T),
+    thresholds(trawlspeedMax, Max),
+    Speed > Max,
+    holdsAt(trawlSpeed(Vessel)=true, T).
+
+terminatedAt(trawlSpeed(Vessel)=true, T) :-
+    happensAt(gap_start(Vessel), T).
+
+% --- declarations ---
+
+dynamicDomain(vessel(_Vessel)).
+
+grounding(gap_start(Vessel))                :- vessel(Vessel).
+grounding(gap_end(Vessel))                  :- vessel(Vessel).
+grounding(entersArea(Vessel, Area))         :- vessel(Vessel), bigAreaType(Area, _).
+grounding(leavesArea(Vessel, Area))         :- vessel(Vessel), bigAreaType(Area, _).
+grounding(velocity(Vessel, _, _, _))      :- vessel(Vessel).
+
+grounding(withinArea(Vessel, AreaType)=true) :- vessel(Vessel), areaType(AreaType).
+grounding(gap(Vessel)=nearPorts)            :- vessel(Vessel).
+grounding(gap(Vessel)=farFromPorts)         :- vessel(Vessel).
+grounding(highSpeedNearCoast(Vessel)=true) :- vessel(Vessel).
+grounding(trawlSpeed(Vessel)=true)          :- vessel(Vessel).
+
+index(gap_start(_), 1).
+index(gap_end(_), 1).
+index(entersArea(_, _), 1).
+index(leavesArea(_, _), 1).
+index(velocity(_, _, _, _), 1).
+index(highSpeedNearCoast(_)=true, 1).
+index(trawlSpeed(_)=true, 1).
+
+% ── appended fluent ──
+
+% --- trawlingMovement ---
+
+initiatedAt(trawlingMovement(Vessel)=true, T) :-
+    happensAt(change_in_heading(Vessel), T),
+    holdsAt(withinArea(Vessel, fishing)=true, T).
+
+terminatedAt(trawlingMovement(Vessel)=true, T) :-
+    happensAt(end(withinArea(Vessel, fishing)=true), T),
+    holdsAt(trawlingMovement(Vessel)=true, T).
+
+% declarations for trawlingMovement
+grounding(change_in_heading(Vessel))        :- vessel(Vessel).
+grounding(trawlingMovement(Vessel)=true)   :- vessel(Vessel).
+
+index(change_in_heading(_), 1).
+index(trawlingMovement(_)=true, 1).
+

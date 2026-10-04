@@ -1,0 +1,41 @@
+
+% --- simple fluents ---
+
+% withinArea is needed to decide whether a gap starts near ports
+initiatedAt(withinArea(Vessel, AreaType)=true, T) :-
+    happensAt(entersArea(Vessel, Area), T),
+    areaType(Area, AreaType).
+
+terminatedAt(withinArea(Vessel, AreaType)=true, T) :-
+    happensAt(leavesArea(Vessel, Area), T),
+    areaType(Area, AreaType).
+
+% gap: communication gap with location-sensitive value
+initiatedAt(gap(Vessel)=nearPorts, T) :-
+    happensAt(gap_start(Vessel), T),
+    holdsAt(withinArea(Vessel, nearPorts)=true, T).
+
+initiatedAt(gap(Vessel)=farFromPorts, T) :-
+    happensAt(gap_start(Vessel), T),
+    \+ holdsAt(withinArea(Vessel, nearPorts)=true, T).
+
+terminatedAt(gap(Vessel)=_Status, T) :-
+    happensAt(gap_end(Vessel), T).
+
+% --- declarations ---
+
+dynamicDomain(vessel(_Vessel)).
+
+grounding(gap_start(Vessel))           :- vessel(Vessel).
+grounding(gap_end(Vessel))             :- vessel(Vessel).
+grounding(entersArea(Vessel, Area))    :- vessel(Vessel), areaType(Area, _).
+grounding(leavesArea(Vessel, Area))    :- vessel(Vessel), areaType(Area, _).
+
+grounding(withinArea(Vessel, AreaType)=true) :- vessel(Vessel), areaType(AreaType).
+grounding(gap(Vessel)=nearPorts)       :- vessel(Vessel).
+grounding(gap(Vessel)=farFromPorts)    :- vessel(Vessel).
+
+index(gap_start(_), 1).
+index(gap_end(_), 1).
+index(entersArea(_, _), 1).
+index(leavesArea(_, _), 1).

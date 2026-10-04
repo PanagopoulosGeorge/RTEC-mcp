@@ -1,0 +1,399 @@
+[
+ {
+  "model": "minimax",
+  "n": 0,
+  "trace_step": 8,
+  "mode": "overwrite",
+  "new_block": [
+   "gap",
+   "mandatory",
+   "withinArea"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_00.prolog",
+  "chars": 1281
+ },
+ {
+  "model": "minimax",
+  "n": 1,
+  "trace_step": 21,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "highSpeedNearCoast"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_01.prolog",
+  "chars": 2569
+ },
+ {
+  "model": "minimax",
+  "n": 2,
+  "trace_step": 32,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "trawlSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_02.prolog",
+  "chars": 3840
+ },
+ {
+  "model": "minimax",
+  "n": 3,
+  "trace_step": 44,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "trawlingMovement"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_03.prolog",
+  "chars": 4796
+ },
+ {
+  "model": "minimax",
+  "n": 4,
+  "trace_step": 54,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "lowSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_04.prolog",
+  "chars": 5573
+ },
+ {
+  "model": "minimax",
+  "n": 5,
+  "trace_step": 62,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "tuggingSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_05.prolog",
+  "chars": 6755
+ },
+ {
+  "model": "minimax",
+  "n": 6,
+  "trace_step": 72,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "sarSpeed"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_06.prolog",
+  "chars": 7662
+ },
+ {
+  "model": "minimax",
+  "n": 7,
+  "trace_step": 83,
+  "mode": "append",
+  "new_block": [
+   "changingSpeed",
+   "declarations"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_07.prolog",
+  "chars": 8455
+ },
+ {
+  "model": "minimax",
+  "n": 8,
+  "trace_step": 96,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "initiation",
+   "movingSpeed",
+   "termination"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_08.prolog",
+  "chars": 11428
+ },
+ {
+  "model": "minimax",
+  "n": 9,
+  "trace_step": 112,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "trawling"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_09.prolog",
+  "chars": 12123
+ },
+ {
+  "model": "minimax",
+  "n": 10,
+  "trace_step": 172,
+  "mode": "append",
+  "new_block": [
+   "anchoredOrMoored",
+   "declarations",
+   "idle"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_10.prolog",
+  "chars": 13714
+ },
+ {
+  "model": "minimax",
+  "n": 11,
+  "trace_step": 188,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "tugging"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_11.prolog",
+  "chars": 14414
+ },
+ {
+  "model": "minimax",
+  "n": 12,
+  "trace_step": 192,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "tugging"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_12.prolog",
+  "chars": 15329
+ },
+ {
+  "model": "minimax",
+  "n": 13,
+  "trace_step": 194,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "gap",
+   "highSpeedNearCoast",
+   "idle",
+   "lowSpeed",
+   "mandatory",
+   "movingSpeed",
+   "sarSpeed",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed",
+   "withinArea"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_13.prolog",
+  "chars": 9679
+ },
+ {
+  "model": "minimax",
+  "n": 14,
+  "trace_step": 225,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "gap",
+   "highSpeedNearCoast",
+   "idle",
+   "lowSpeed",
+   "mandatory",
+   "movingSpeed",
+   "sarSpeed",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed",
+   "withinArea"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_14.prolog",
+  "chars": 9461
+ },
+ {
+  "model": "minimax",
+  "n": 15,
+  "trace_step": 249,
+  "mode": "append",
+  "new_block": [
+   "TEST"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_15.prolog",
+  "chars": 9694
+ },
+ {
+  "model": "minimax",
+  "n": 16,
+  "trace_step": 262,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "gap",
+   "highSpeedNearCoast",
+   "idle",
+   "lowSpeed",
+   "mandatory",
+   "movingSpeed",
+   "sarSpeed",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed",
+   "withinArea"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_16.prolog",
+  "chars": 9717
+ },
+ {
+  "model": "minimax",
+  "n": 17,
+  "trace_step": 269,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "sarMovement"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_17.prolog",
+  "chars": 10494
+ },
+ {
+  "model": "minimax",
+  "n": 18,
+  "trace_step": 279,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "pilotOps"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_18.prolog",
+  "chars": 11771
+ },
+ {
+  "model": "minimax",
+  "n": 19,
+  "trace_step": 282,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "gap",
+   "highSpeedNearCoast",
+   "idle",
+   "lowSpeed",
+   "mandatory",
+   "movingSpeed",
+   "pilotOps",
+   "sarMovement",
+   "sarSpeed",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tuggingSpeed",
+   "withinArea"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_19.prolog",
+  "chars": 10750
+ },
+ {
+  "model": "minimax",
+  "n": 20,
+  "trace_step": 289,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "drifting"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_20.prolog",
+  "chars": 12315
+ },
+ {
+  "model": "minimax",
+  "n": 21,
+  "trace_step": 297,
+  "mode": "overwrite",
+  "new_block": [
+   "declarations",
+   "drifting"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_21.prolog",
+  "chars": 1246
+ },
+ {
+  "model": "minimax",
+  "n": 22,
+  "trace_step": 300,
+  "mode": "overwrite",
+  "new_block": [
+   "anchoredOrMoored",
+   "changingSpeed",
+   "drifting",
+   "gap",
+   "highSpeedNearCoast",
+   "idle",
+   "lowSpeed",
+   "mandatory",
+   "movingSpeed",
+   "pilotOps",
+   "sarMovement",
+   "sarSpeed",
+   "trawlSpeed",
+   "trawling",
+   "trawlingMovement",
+   "tugging",
+   "tuggingSpeed",
+   "withinArea"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_22.prolog",
+  "chars": 11830
+ },
+ {
+  "model": "minimax",
+  "n": 23,
+  "trace_step": 310,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "inSAR"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_23.prolog",
+  "chars": 12440
+ },
+ {
+  "model": "minimax",
+  "n": 24,
+  "trace_step": 320,
+  "mode": "append",
+  "new_block": [
+   "declarations",
+   "loitering"
+  ],
+  "agent_compile_status": "ok",
+  "file": "snapshots/minimax_24.prolog",
+  "chars": 13363
+ }
+]
